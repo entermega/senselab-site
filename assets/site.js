@@ -22,7 +22,7 @@
   addEventListener('resize', fitNav); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   function setSize(i) {
     size = i; if (i) root.setAttribute('data-size', SIZES[i]); else root.removeAttribute('data-size');
-    bs.setAttribute('aria-label', L('Tamanho do texto: ', 'Text size: ') + SIZES[i] + ' %'); bs.textContent = i ? SIZES[i] + '%' : 'A+'; store('sl-size', String(i)); fitNav(); if (said) document.dispatchEvent(new Event('sl-size')); if (said) { var st = $('say'); st.textContent = L('Texto a ', 'Text at ') + SIZES[i] + ' %'; } said = true;
+    bs.setAttribute('aria-label', L('Mudar o tamanho do texto. Atual: ', 'Change text size. Current: ') + SIZES[i] + ' %'); bs.textContent = i ? SIZES[i] + '%' : 'A+'; store('sl-size', String(i)); fitNav(); if (said) document.dispatchEvent(new Event('sl-size')); if (said) { var st = $('say'); st.textContent = L('Texto a ', 'Text at ') + SIZES[i] + ' %'; } said = true;
   }
   function isDark() { var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
   function syncTheme() {
@@ -56,8 +56,8 @@
   var VIEWS = ['inicio', 'rumo', 'como-funciona', 'app', 'sobre', 'suporte', 'politicas'];
   var POLS = ['privacidade', 'termos', 'garantia', 'seguranca', 'acessibilidade', 'cookies'];
   var TITLES = EN
-    ? { inicio: 'SenseLab · RUMO Smart Cane', rumo: 'RUMO Smart Cane · SenseLab', 'como-funciona': 'How it works · SenseLab', app: 'App and carers · SenseLab', sobre: 'About us · SenseLab', suporte: 'Support · SenseLab', politicas: 'Policies · SenseLab' }
-    : { inicio: 'SenseLab · RUMO Smart Cane', rumo: 'RUMO Smart Cane · SenseLab', 'como-funciona': 'Como funciona · SenseLab', app: 'App e cuidadores · SenseLab', sobre: 'Sobre nós · SenseLab', suporte: 'Suporte · SenseLab', politicas: 'Políticas · SenseLab' };
+    ? { inicio: 'SenseLab · RUMO', rumo: 'RUMO · SenseLab', 'como-funciona': 'How it works · SenseLab', app: 'App and carers · SenseLab', sobre: 'About us · SenseLab', suporte: 'Support · SenseLab', politicas: 'Policies · SenseLab' }
+    : { inicio: 'SenseLab · RUMO', rumo: 'RUMO · SenseLab', 'como-funciona': 'Como funciona · SenseLab', app: 'App e cuidadores · SenseLab', sobre: 'Sobre nós · SenseLab', suporte: 'Suporte · SenseLab', politicas: 'Políticas · SenseLab' };
   var first = true, current = null;
   function route() {
     var h = (location.hash || '').replace('#', '') || 'inicio';
@@ -129,31 +129,31 @@
   var PARTS = [
     { g: 'ext', hi: ['A02YYUW_frontal'], p: [0, -0.095, 0.037], n: [0, -0.6, 0.8], o: [8, 104, 0.3],
       k: L('Deteção', 'Detection'), t: L('Sensor frontal', 'Front sensor'),
-      d: L('Sensor ultrassónico resistente à água, apontado em frente. Deteta obstáculos no seu caminho e faz vibrar o motor junto ao dedo indicador.', 'A waterproof ultrasonic sensor facing straight ahead. It picks up obstacles in your path and warns you through the motor under your index finger.') },
+      d: L('Sensor ultrassónico resistente à água, apontado em frente. Deteta obstáculos no seu caminho e faz vibrar o motor junto ao dedo indicador.', 'A water-resistant ultrasonic sensor facing straight ahead. It picks up obstacles in your path and warns you through the motor under your index finger.') },
     { g: 'ext', hi: ['A02YYUW_cima'], p: [0, -0.03, 0.041], n: [0, 0, 1], o: [10, 66, 0.3],
-      k: L('Deteção', 'Detection'), t: L('Sensor superior', 'Head-height sensor'),
+      k: L('Deteção', 'Detection'), t: L('Sensor superior', 'Top sensor'),
       d: L('Segundo sensor ultrassónico, inclinado para cima, para ramos, placas e outros obstáculos entre a cintura e a cabeça. Avisa pelo motor do polegar.', 'A second ultrasonic sensor, pointing upwards, for branches, signs and other obstacles between your waist and your head. It warns you through the motor under your thumb.') },
     { g: 'ext', hi: ['Botao_'], p: [0, 0.02, 0.021], n: [0, 0, 1], o: [14, 70, 0.24],
       k: L('Controlo', 'Control'), t: L('Botão', 'Button'),
-      d: L('O único botão, resistente à água, fica debaixo do polegar. Conforme o gesto, indica a bateria, pede a descrição do ambiente, liga o guia de rumo ou pede ajuda.', 'A single waterproof button under your thumb. Depending on how you press it, it tells you the battery level, describes your surroundings, locks your heading or calls for help.') },
+      d: L('O único botão, resistente à água, fica debaixo do polegar. Conforme o gesto, indica o nível de bateria, pede a descrição do ambiente, liga o guia de rumo ou pede ajuda.', 'A single water-resistant button under your thumb. Depending on how you press it, it tells you the battery level, describes your surroundings, locks your heading or calls for help.') },
     { g: 'ext', hi: ['LED_estado'], p: [0.012, 0.003, 0.018], n: [0.4, 0, 1], o: [34, 70, 0.3],
       k: L('Estado', 'Status'), t: L('Luz de estado', 'Status light'),
-      d: L('Indica a carga e a ligação ao telemóvel, o que é útil para quem acompanha a pessoa.', 'Shows the battery level and phone connection to anyone who is with you.') },
+      d: L('Indica a carga e a ligação ao telemóvel, o que é útil para quem acompanha a pessoa.', 'Shows the battery level and phone connection, which is useful for anyone with you.') },
     { g: 'ext', hi: ['USB-C_'], p: [0, 0.2065, 0], n: [0, 1, 0.2], o: [30, 30, 0.24],
       k: L('Energia', 'Power'), t: L('Entrada USB-C', 'USB-C port'),
       d: L('Para carregar por cabo. Fica na ponta da pega, protegida por uma tampa de borracha.', 'For charging by cable. It sits at the end of the handle, under a rubber cap.') },
     { g: 'int', hi: ['Celula_'], p: [0, 0.1425, 0.004], n: [0, 0, 1], o: [20, 74, 0.3],
       k: L('Energia', 'Power'), t: L('Bateria', 'Battery'),
-      d: L('Bateria de iões de lítio pensada para durar o dia todo. Fica ao longo do eixo, junto à mão, para a pega não pesar no pulso.', 'A rechargeable battery designed to last the whole day, in a sturdy metal case. It runs along the handle, close to your hand, so it does not tire your wrist.') },
+      d: L('Bateria de iões de lítio pensada para durar o dia todo. Fica ao longo do eixo, junto à mão, para a pega não pesar no pulso.', 'A rechargeable lithium-ion battery designed to last the whole day. It runs along the handle, close to your hand, so the weight does not tire your wrist.') },
     { g: 'int', hi: ['Bobina_', 'Recetor_'], p: [0, 0.173, -0.0141], n: [0, 0, -1], o: [160, 80, 0.3],
       k: L('Energia', 'Power'), t: L('Bobina de carregamento', 'Charging coil'),
       d: L('Carrega a bateria por indução quando pousa a pega na base, sem fichas para encaixar.', 'Charges the cane by induction when you rest the handle on its base. There is no plug to find.') },
     { g: 'int', hi: ['ESP32-S3_'], p: [-0.0132, -0.058, 0.0037], n: [-1, 0, 0.2], o: [-70, 80, 0.28],
       k: L('Eletrónica', 'Electronics'), t: L('Processador', 'Processor'),
-      d: L('O cérebro da bengala. Lê os sensores várias vezes por segundo, comanda os motores e liga-se ao telemóvel por Bluetooth encriptado.', 'The brain of the cane. It reads the sensors many times a second, controls the motors and connects securely to your phone.') },
+      d: L('O cérebro da RUMO. Lê os sensores várias vezes por segundo, comanda os motores e liga-se ao telemóvel por Bluetooth encriptado.', 'The brain of RUMO. It reads the sensors many times a second, controls the motors and connects securely to your phone.') },
     { g: 'int', hi: ['BNO085_'], p: [0.0127, -0.065, 0.004], n: [1, 0, 0.2], o: [70, 84, 0.26],
       k: L('Eletrónica', 'Electronics'), t: L('Sensor de movimento', 'Motion sensor'),
-      d: L('Junta a bússola e os sensores de movimento. Dá a direção ao guia de rumo e percebe quando a bengala cai.', 'A compass and motion sensor in one. It keeps track of your direction for the heading lock and notices if the cane falls.') },
+      d: L('Reúne numa só peça a bússola e o sensor de movimento. Indica a direção ao guia de rumo e deteta quando a bengala cai.', 'A compass and motion sensor in one. It keeps track of your direction for the heading lock and notices if the cane falls.') },
     { g: 'int', hi: ['Buzzer'], p: [0, -0.015, -0.0105], n: [0, 0, -1], o: [170, 84, 0.26],
       k: L('Eletrónica', 'Electronics'), t: L('Sinal sonoro', 'Buzzer'),
       d: L('Ajuda a encontrar a bengala caída e funciona como sirene de emergência.', 'Helps you find a dropped cane and doubles as an emergency siren.') },
@@ -165,7 +165,7 @@
       d: L('Debaixo do polegar. Avisa de obstáculos à altura da cabeça.', 'Under the thumb. It warns of obstacles at head height.') },
     { g: 'int', hi: ['Motor_esquerdo'], p: [-0.0153, 0.065, -0.0008], n: [-1, 0, 0], o: [-80, 80, 0.24],
       k: L('Vibração', 'Vibration'), t: L('Motor esquerdo', 'Left motor'),
-      d: L('Na palma da mão. Pede uma correção para a esquerda quando se desvia da direção escolhida.', 'In the palm. It tells you to bear left when you drift off your locked heading.') },
+      d: L('Na palma da mão. Pede uma correção para a esquerda quando se desvia da direção escolhida.', 'In the palm. It tells you to bear left when you drift from your chosen direction.') },
     { g: 'int', hi: ['Motor_direito'], p: [0.0141, 0.05, -0.0068], n: [1, 0, 0], o: [80, 80, 0.24],
       k: L('Vibração', 'Vibration'), t: L('Motor direito', 'Right motor'),
       d: L('Sob as pontas dos dedos. Pede uma correção para a direita.', 'Under the fingertips. It tells you to bear right.') }
