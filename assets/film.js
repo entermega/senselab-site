@@ -243,9 +243,16 @@
         var ok = false; try { ok = navigator.vibrate(p); } catch (e) {}
         if (!ok) { out.textContent = L('O navegador não deixou o telemóvel vibrar. Experimente no Chrome e confirme que a vibração está ligada e o modo Não incomodar desligado.', 'Your browser did not let the phone vibrate. Try Chrome, and check that vibration is on and Do Not Disturb is off.'); return; }
         feel.textContent = L('Parar vibração', 'Stop vibration'); feel.setAttribute('aria-pressed', 'true');
-        fz = setTimeout(fstop, p.reduce(function (a, b) { return a + b; }, 0) + 100);
+        fend = Date.now() + 30000; fz = setTimeout(cycle, 4000);
       });
-      [f, t, h].forEach(function (el) { el.addEventListener('change', function () { if (fz) { fstop(); feel.click(); } }); });
+      /* 30 s ao todo, em ciclos de 4 s (o Chrome corta padrões longos); cada ciclo relê os controlos, por isso mexer neles muda o ritmo em direto */
+      var fend = 0;
+      function cycle() {
+        if (Date.now() >= fend) { fstop(); return; }
+        var p = pattern(); try { navigator.vibrate(p.length ? p : 0); } catch (e) {}
+        fz = setTimeout(cycle, Math.min(4000, fend - Date.now()));
+      }
+      [f, t, h].forEach(function (el) { el.addEventListener('change', function () { if (fz) { clearTimeout(fz); cycle(); } }); });
     }
   })();
 
