@@ -223,7 +223,29 @@
     var feel = $('feel');
     if (navigator.vibrate && matchMedia('(pointer: coarse)').matches) {
       feel.hidden = false;
-      feel.addEventListener('click', function () { var p = [], on = 0, off = 0, st = null; for (var T = 0; T < 2; T += .02) { var v = Math.max(level(0, T, S), level(1, T, S)) > .5; if (st === null) { if (!v) continue; st = true; } if (v === st) on += 20; else { p.push(on); on = 20; st = v; } } p.push(on); navigator.vibrate(p); });
+      var fz = 0, fl = feel.textContent;
+      function fstop() { clearTimeout(fz); fz = 0; try { navigator.vibrate(0); } catch (e) {} feel.textContent = fl; feel.setAttribute('aria-pressed', 'false'); }
+      feel.setAttribute('aria-pressed', 'false');
+      /* padrão de 4 s com os quatro motores; impulsos com pelo menos 80 ms, senão muitos telemóveis nem chegam a vibrar */
+      function pattern() {
+        var p = [], cur = null, n = 0, ms = 10;
+        for (var i = 0; i < 400; i++) { var T = i / 100, v = false; for (var k = 0; k < 4; k++) if (level(k, T, S) > .2) v = true; if (cur === null) { if (!v) continue; cur = true; } if (v === cur) n += ms; else { p.push(n); n = ms; cur = v; } }
+        if (cur) p.push(n);
+        var q = [];
+        for (var j = 0; j < p.length; j++) { if (j % 2 && p[j] < 40 && j + 1 < p.length) { q[q.length - 1] += p[j] + p[++j]; continue; } q.push(p[j]); }
+        for (j = 0; j < q.length; j += 2) if (q[j] < 80) q[j] = 80;
+        return q;
+      }
+      feel.addEventListener('click', function () {
+        if (fz) { fstop(); return; }
+        var p = pattern();
+        if (!p.length) { out.textContent = L('Não há vibração com estes valores. Aproxime um obstáculo ou afaste-se da direção para sentir os motores.', 'There is no vibration at these settings. Bring an obstacle closer or turn off course to feel the motors.'); return; }
+        var ok = false; try { ok = navigator.vibrate(p); } catch (e) {}
+        if (!ok) { out.textContent = L('O navegador não deixou o telemóvel vibrar. Experimente no Chrome e confirme que a vibração está ligada e o modo Não incomodar desligado.', 'Your browser did not let the phone vibrate. Try Chrome, and check that vibration is on and Do Not Disturb is off.'); return; }
+        feel.textContent = L('Parar vibração', 'Stop vibration'); feel.setAttribute('aria-pressed', 'true');
+        fz = setTimeout(fstop, p.reduce(function (a, b) { return a + b; }, 0) + 100);
+      });
+      [f, t, h].forEach(function (el) { el.addEventListener('change', function () { if (fz) { fstop(); feel.click(); } }); });
     }
   })();
 
