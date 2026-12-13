@@ -147,7 +147,7 @@
       d: L('Bateria de iões de lítio pensada para durar o dia todo. Fica ao longo do eixo, junto à mão, para a pega não pesar no pulso.', 'A rechargeable lithium-ion battery designed to last the whole day. It runs along the handle, close to your hand, so the weight does not tire your wrist.') },
     { g: 'int', hi: ['Bobina_', 'Recetor_'], p: [0, 0.173, -0.0141], n: [0, 0, -1], o: [160, 80, 0.3],
       k: L('Energia', 'Power'), t: L('Bobina de carregamento', 'Charging coil'),
-      d: L('Carrega a bateria por indução quando pousa a pega na base, sem fichas para encaixar.', 'Charges the cane by induction when you rest the handle on its base. There is no plug to find.') },
+      d: L('Carrega a bateria por indução quando encosta a pega ao carregador magnético na parede, sem fichas para encaixar.', 'Charges the battery by induction when you clip the handle to the magnetic wall charger. There is no plug to find.') },
     { g: 'int', hi: ['ESP32-S3_'], p: [-0.0132, -0.058, 0.0037], n: [-1, 0, 0.2], o: [-70, 80, 0.28],
       k: L('Eletrónica', 'Electronics'), t: L('Processador', 'Processor'),
       d: L('O cérebro da RUMO. Lê os sensores várias vezes por segundo, comanda os motores e liga-se ao telemóvel por Bluetooth encriptado.', 'The brain of RUMO. It reads the sensors many times a second, controls the motors and connects securely to your phone.') },
